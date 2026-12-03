@@ -14,7 +14,17 @@ let
     mkIf
     types
     mkOption
+    optional
     ;
+
+  plasmaEnabled = config.snowball.desktops.plasma.enable;
+  isDesktop = config.snowball.roles.desktop.enable;
+  catppuccinPkgs = inputs.catppuccin.packages."${pkgs.stdenv.hostPlatform.system}";
+
+  kdeThemePackage = pkgs.catppuccin-kde.override {
+    flavour = [ cfg.flavor ];
+    accents = [ cfg.accent ];
+  };
 in
 {
   options.snowball.themes.catppuccin = {
@@ -61,10 +71,18 @@ in
 
     snowball.themes.cursor = {
       name = "catppuccin-${cfg.flavor}-${cfg.accent}-cursors";
-      package =
-        inputs.catppuccin.packages."${pkgs.stdenv.hostPlatform.system
-        }".cursors."${cfg.flavor}${lib.toSentenceCase cfg.accent}";
+      package = catppuccinPkgs.cursors."${cfg.flavor}${lib.toSentenceCase cfg.accent}";
     };
+
+    environment.systemPackages = [
+      config.snowball.themes.cursor.package
+    ]
+    ++ optional plasmaEnabled kdeThemePackage
+    ++ optional isDesktop (
+      pkgs.catppuccin-papirus-folders.override {
+        inherit (cfg) accent flavor;
+      }
+    );
 
     home-manager.users = builtins.listToAttrs (
       map (user: {

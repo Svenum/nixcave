@@ -29,7 +29,6 @@ in
         kwrited
         oxygen
         plasma-workspace-wallpapers
-        kwin-x11
         okular
         kate
         ktexteditor
