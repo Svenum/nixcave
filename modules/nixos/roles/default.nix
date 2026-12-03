@@ -30,6 +30,7 @@ in
         zsh.enable = true;
         tmux.enable = true;
       };
+      console.enable = true;
     };
   };
 }
