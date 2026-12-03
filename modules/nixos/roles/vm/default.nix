@@ -15,8 +15,8 @@ in
     virtualisation.vmVariant.virtualisation = {
       useNixStoreImage = true;
       writableStore = true;
-      memorySize = 4096;
-      cores = 2;
+      memorySize = 8192;
+      cores = 8;
     };
   };
 }
