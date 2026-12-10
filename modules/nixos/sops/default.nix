@@ -9,12 +9,11 @@ in
 
   config = mkIf cfg.enable {
     sops = {
-      inherit (cfg) defaultSopsFile;
+      defaultSopsFile = ../../../secrets + "/${config.networking.hostName}.yaml";
       age = {
         sshKeyPaths = [
           "/etc/ssh/ssh_host_ed25519_key"
         ];
-        defaultSopsFile = ../../../secrets + "/${config.networking.hostName}.yaml";
         keyFile = "/var/lib/sops-nix/key.txt";
         generateKey = true;
       };

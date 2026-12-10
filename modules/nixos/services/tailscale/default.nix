@@ -29,7 +29,7 @@ in
       description = "Routes that should be advertised.";
     };
     acceptDNS = mkEnableOption "Accept tailscale's dns servers.";
-    advertiseExitNode = mkEnableOption "Advertise as exit node";
+    advertiseExitNode = mkEnableOption "Advertise as exit node.";
     overrideHostname = mkOption {
       type = types.bool;
       default = isServer;
