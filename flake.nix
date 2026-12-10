@@ -9,6 +9,11 @@
     };
     snowball.url = "github:iglu-sh/snowball";
 
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -51,6 +56,7 @@
 
       systems = {
         all.modules = with inputs; [
+          sops-nix.nixosModules.sops
           disko.nixosModules.disko
           lanzaboote.nixosModules.lanzaboote
 
