@@ -1,0 +1,11 @@
+---
+keys:
+  admins:
+    - &svenum 97BF084409B0B3F2CAF630990E50948414B496E7
+  hosts:
+
+creation_rules:
+  - path_regex: secrets/toku.yaml
+    key_groups:
+      - pgp:
+          - *svenum
