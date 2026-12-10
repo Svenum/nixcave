@@ -2,6 +2,10 @@ _: {
   imports = [ ./hardware.nix ];
 
   snowball = {
+    themes = {
+      enable = true;
+      catppuccin.enable = true;
+    };
     roles.server.enable = true;
     users.holyadmin = {
       isSudoUser = true;
@@ -16,6 +20,7 @@ _: {
       tailscale = {
         enable = true;
         useAuthKeyFile = true;
+        advertiseExitNode = true;
       };
     };
   };
