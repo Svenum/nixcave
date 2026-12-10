@@ -29,6 +29,7 @@ in
       programs = {
         zsh.enable = true;
         tmux.enable = true;
+        neovim.enable = true;
       };
       console.enable = true;
     };
