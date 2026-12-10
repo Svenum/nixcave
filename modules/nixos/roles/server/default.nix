@@ -11,5 +11,10 @@ in
   };
 
   config = mkIf cfg.enable {
+    snowball = {
+      services = {
+        ssh.enable = true;
+      };
+    };
   };
 }
