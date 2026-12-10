@@ -3,9 +3,12 @@ keys:
   admins:
     - &svenum 97BF084409B0B3F2CAF630990E50948414B496E7
   hosts:
+    - &toku age1vjcfkmtpewhpca2p32rhspzu74tn97r2pgwn3seg5fttkwjr852qx8uzpr
 
 creation_rules:
   - path_regex: secrets/toku.yaml
     key_groups:
       - pgp:
           - *svenum
+      - age:
+          - *toku
