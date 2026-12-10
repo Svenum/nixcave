@@ -10,5 +10,5 @@ creation_rules:
     key_groups:
       - pgp:
           - *svenum
-      - age:
+        age:
           - *toku
