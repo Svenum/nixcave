@@ -15,6 +15,7 @@ let
     types
     mkOption
     optional
+    optionals
     ;
 
   plasmaEnabled = config.snowball.desktops.plasma.enable;
@@ -74,15 +75,14 @@ in
       package = catppuccinPkgs.cursors."${cfg.flavor}${lib.toSentenceCase cfg.accent}";
     };
 
-    environment.systemPackages = [
-      config.snowball.themes.cursor.package
-    ]
-    ++ optional plasmaEnabled kdeThemePackage
-    ++ optional isDesktop (
-      pkgs.catppuccin-papirus-folders.override {
-        inherit (cfg) accent flavor;
-      }
-    );
+    environment.systemPackages =
+      optional plasmaEnabled kdeThemePackage
+      ++ optionals isDesktop [
+        config.snowball.themes.cursor.package
+        (pkgs.catppuccin-papirus-folders.override {
+          inherit (cfg) accent flavor;
+        })
+      ];
 
     home-manager.users = builtins.listToAttrs (
       map (user: {
